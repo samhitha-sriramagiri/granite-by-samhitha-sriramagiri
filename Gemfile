@@ -7,7 +7,7 @@ gem "rails", "~> 8.0.0"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
-gem "json", "< 3.0"
+gem "json", "< 4.0"
 
 gem "responders"
 
