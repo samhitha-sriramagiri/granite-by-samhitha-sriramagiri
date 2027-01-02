@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class TasksController < ApplicationController
-  before_action :load_task!, only: %i[show update]
+  before_action :load_task!, only: %i[show update destroy]
   def index
     tasks = Task.all
     render status: :ok, json: { tasks: }
@@ -20,6 +20,11 @@ class TasksController < ApplicationController
     task = Task.new(task_params)
     task.save!
     render_notice(t("successfully_created"))
+  end
+
+  def destroy
+    @task.destroy!
+    render_json
   end
 
   private
